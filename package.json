@@ -4,6 +4,6 @@
   "description": "Калькулятор вартості автоподорожі та розподілу витрат між учасниками",
   "private": true,
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   }
 }
