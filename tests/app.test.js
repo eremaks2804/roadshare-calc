@@ -36,3 +36,15 @@ test('перерахунок при зміні поля після першог�
   app.onInputChange();
   assert.equal(view.shown.sharePerPerson, 518.33);
 });
+
+test('після помилки виправлення поля знову запускає перерахунок', () => {
+  const view = fakeView({ distanceKm: 300, consumptionPer100: 7, fuelPrice: 55, extraCosts: 400, peopleCount: 4 });
+  const app = new AppController(view, new Validator(), new CostCalculator());
+  app.onSubmit();
+  view.input = { ...view.input, peopleCount: 43 };
+  app.onInputChange();
+  assert.equal(view.errors[0].field, 'peopleCount');
+  view.input = { ...view.input, peopleCount: 3 };
+  app.onInputChange();
+  assert.equal(view.shown.sharePerPerson, 518.33);
+});

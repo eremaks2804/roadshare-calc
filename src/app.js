@@ -7,7 +7,7 @@
       this.view = view;
       this.validator = validator;
       this.calculator = calculator;
-      this.hasResult = false;
+      this.submitted = false;
     }
 
     init() {
@@ -17,20 +17,19 @@
 
     /** Натискання «Розрахувати»: перевірка, розрахунок, показ результату. */
     onSubmit() {
+      this.submitted = true;
       const input = this.view.readInput();
       const errors = this.validator.validate(input);
       if (errors.length > 0) {
-        this.hasResult = false;
         this.view.showErrors(errors);
         return;
       }
       this.view.showResult(this.calculator.calculate(input));
-      this.hasResult = true;
     }
 
-    /** Зміна поля після першого розрахунку: оновлення без перезавантаження (RSF_08). */
+    /** Зміна поля після першого натискання «Розрахувати»: оновлення без перезавантаження (RSF_08). */
     onInputChange() {
-      if (this.hasResult) this.onSubmit();
+      if (this.submitted) this.onSubmit();
     }
   }
 
