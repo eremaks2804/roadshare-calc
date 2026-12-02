@@ -1,0 +1,63 @@
+name: CI/CD — збірка та реліз RoadShare Calc
+
+# Запускається при кожному push до гілки main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Для створення релізу GITHUB_TOKEN потрібне право запису у вміст репозиторію
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Інтеграція, збирання, публікація релізу
+    runs-on: ubuntu-latest
+    env:
+      VERSION: v1.0.${{ github.run_number }}
+
+    steps:
+      - name: Отримати код репозиторію
+        uses: actions/checkout@v4
+
+      - name: Інформація про автора
+        run: |
+          echo "Автор push (акаунт GitHub): ${{ github.actor }}"
+          echo "Автор коміту: $(git log -1 --format='%an <%ae>')"
+          echo "Коміт: $(git log -1 --format='%h %s')"
+          echo "Гілка: ${{ github.ref_name }}"
+          echo "Репозиторій: ${{ github.repository }}"
+
+      - name: Налаштувати Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Інтеграція — запуск модульних тестів
+        run: npm test
+
+      - name: Збирання додатку
+        run: |
+          mkdir -p dist/roadshare-calc
+          cp index.html style.css dist/roadshare-calc/
+          cp -r src dist/roadshare-calc/src
+          echo "${VERSION} (${GITHUB_SHA::7})" > dist/roadshare-calc/VERSION.txt
+          cd dist
+          zip -r "roadshare-calc-${VERSION}.zip" roadshare-calc
+          ls -l
+
+      - name: Зберегти збірку як артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadshare-calc-${{ env.VERSION }}
+          path: dist/roadshare-calc-${{ env.VERSION }}.zip
+
+      - name: Публікація релізу в GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${VERSION}" "dist/roadshare-calc-${VERSION}.zip" \
+            --title "RoadShare Calc ${VERSION}" \
+            --notes "Автоматичний реліз. Автор push: ${{ github.actor }}. Коміт: ${GITHUB_SHA::7}." \
+            --target "${GITHUB_SHA}"
