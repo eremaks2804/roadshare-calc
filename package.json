@@ -1,0 +1,9 @@
+{
+  "name": "roadshare-calc",
+  "version": "1.0.0",
+  "description": "Калькулятор вартості автоподорожі та розподілу витрат між учасниками",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
