@@ -6,7 +6,7 @@
 
   /** Перетворює текст поля в число: порожньо -> null, не число -> NaN. */
   function parseNumber(text) {
-    const t = String(text).trim().replace(/\s/g, '');
+    const t = String(text).trim().replace(/\s/g, '').replace(',', '.'); // кома або крапка
     if (t === '') return null;
     return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
   }
