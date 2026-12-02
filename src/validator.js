@@ -28,7 +28,7 @@
         const v = input[field];
         if (v === null || v === undefined) errors.push(new ValidationError(field, 'Заповніть це поле'));
         else if (Number.isNaN(v)) errors.push(new ValidationError(field, 'Введіть число'));
-        else if (v < rule.min) {
+        else if (rule.minExclusive ? v <= rule.min : v < rule.min) {
           errors.push(new ValidationError(field, rule.minExclusive
             ? `Введіть число більше ${rule.min}` : `Значення не може бути менше ${rule.min}`));
         } else if (v > rule.max) {

@@ -34,3 +34,9 @@ test('межі діапазонів: 10 000 км допустимо, 10 000,1 �
   assert.deepEqual(v.validate({ ...ok, distanceKm: 10000 }), []);
   assert.equal(v.validate({ ...ok, distanceKm: 10000.1 }).length, 1);
 });
+
+test('BUG-001: відстань 0 км та ціна 0 грн недопустимі (виключна нижня межа)', () => {
+  assert.equal(v.validate({ ...ok, distanceKm: 0 })[0].message, 'Введіть число більше 0');
+  assert.equal(v.validate({ ...ok, fuelPrice: 0 })[0].field, 'fuelPrice');
+  assert.deepEqual(v.validate({ ...ok, extraCosts: 0 }), []); // 0 грн додаткових витрат допустимо
+});
