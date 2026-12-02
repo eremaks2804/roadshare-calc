@@ -28,14 +28,7 @@ jobs:
           echo "Коміт: $(git log -1 --format='%h %s')"
           echo "Гілка: ${{ github.ref_name }}"
           echo "Репозиторій: ${{ github.repository }}"
-          {
-            echo "### Інформація про автора"
-            echo "- Автор push (акаунт GitHub): **${{ github.actor }}**"
-            echo "- Автор коміту: $(git log -1 --format='%an <%ae>')"
-            echo "- Коміт: \`$(git log -1 --format='%h')\` $(git log -1 --format='%s')"
-            echo "- Гілка: ${{ github.ref_name }}"
-            echo "- Репозиторій: ${{ github.repository }}"
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Інформація про автора::Автор push: ${{ github.actor }}; автор коміту: $(git log -1 --format='%an <%ae>'); коміт: $(git log -1 --format='%h'); гілка: ${{ github.ref_name }}"
 
       - name: Налаштувати Node.js
         uses: actions/setup-node@v4
