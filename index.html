@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadShare Calc — розрахунок вартості автоподорожі</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>RoadShare Calc</h1>
+    <p class="lead">Розрахуйте вартість поїздки та внесок кожного учасника.</p>
+
+    <form id="trip-form" novalidate>
+      <label>Відстань маршруту, км
+        <input id="distanceKm" name="distanceKm" type="text" inputmode="decimal" autocomplete="off">
+        <span class="error" data-error-for="distanceKm"></span>
+      </label>
+      <label>Середня витрата пального, л/100 км
+        <input id="consumptionPer100" name="consumptionPer100" type="text" inputmode="decimal" autocomplete="off">
+        <span class="error" data-error-for="consumptionPer100"></span>
+      </label>
+      <label>Ціна літра пального, грн
+        <input id="fuelPrice" name="fuelPrice" type="text" inputmode="decimal" autocomplete="off">
+        <span class="error" data-error-for="fuelPrice"></span>
+      </label>
+      <label>Додаткові витрати, грн <small>(необов’язково)</small>
+        <input id="extraCosts" name="extraCosts" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+        <span class="error" data-error-for="extraCosts"></span>
+      </label>
+      <label>Кількість людей в авто, включно з водієм
+        <input id="peopleCount" name="peopleCount" type="text" inputmode="numeric" autocomplete="off">
+        <span class="error" data-error-for="peopleCount"></span>
+      </label>
+      <button type="submit">Розрахувати</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2>Результат</h2>
+      <dl>
+        <dt>Витрачено пального</dt><dd id="r-liters"></dd>
+        <dt>Вартість пального</dt><dd id="r-fuel"></dd>
+        <dt>Додаткові витрати</dt><dd id="r-extra"></dd>
+        <dt>Загальний бюджет поїздки</dt><dd id="r-total"></dd>
+        <dt class="share">Внесок кожного учасника</dt><dd id="r-share" class="share"></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="src/calculator.js"></script>
+  <script src="src/validator.js"></script>
+  <script src="src/formView.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
